@@ -1,0 +1,5528 @@
+{
+	"info": {
+		"_postman_id": "34bd35cb-4a2f-483c-8c7e-848a013d6673",
+		"name": "EV Rental System API Tests",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "48362772",
+		"_collection_link": "https://truonghai-se-2678069.postman.co/workspace/Truong-Hai's-Team's-Workspace~a34ea1c2-4f1d-4b83-8769-43441481b73b/collection/48362772-34bd35cb-4a2f-483c-8c7e-848a013d6673?action=share&source=collection_link&creator=48362772"
+	},
+	"item": [
+		{
+			"name": "1. Auth & Profile",
+			"item": [
+				{
+					"name": "[AUTH] Register - Success",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200 OK\", function () {\r",
+									"    pm.response.to.have.status(200);\r",
+									"});\r",
+									"\r",
+									"pm.test(\"Response body is a valid JSON\", function () {\r",
+									"    pm.response.to.be.json;\r",
+									"});\r",
+									"\r",
+									"pm.test(\"Response contains success message and user's name\", function () {\r",
+									"    const jsonData = pm.response.json();\r",
+									"    pm.expect(jsonData.message).to.eql(\"Đã đăng ký thành công\");\r",
+									"    pm.expect(jsonData.userName).to.eql(\"Tester Success\");\r",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"fullName\": \"Tester Success\",\r\n  \"email\": \"register_{{$randomInt}}@gmail.com\",\r\n  \"password\": \"Password@123\",\r\n  \"confirmPassword\": \"Password@123\",\r\n  \"phone\": \"0977594811\",\r\n  \"agreedToTerms\": true\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/auth/register",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"auth",
+								"register"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "[AUTH] Register - Fail (Email Exists)",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 400 Bad Request\", function () {\r",
+									"    pm.response.to.have.status(400);\r",
+									"});\r",
+									"\r",
+									"pm.test(\"Response body is a valid JSON\", function () {\r",
+									"    pm.response.to.be.json;\r",
+									"});\r",
+									"\r",
+									"pm.test(\"Response contains correct error message for duplicate email\", function () {\r",
+									"    const jsonData = pm.response.json();\r",
+									"    pm.expect(jsonData.error).to.eql(\"Email đã tồn tại\");\r",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"fullName\": \"Another Tester\",\r\n  \"email\": \"ltth3605@gmail.com\", \r\n  \"password\": \"Password@123\",\r\n  \"confirmPassword\": \"Password@123\",\r\n  \"phone\": \"0911223345\",\r\n  \"agreedToTerms\": true\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/auth/register",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"auth",
+								"register"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "[AUTH] Register - Fail (Mismatched Passwords)",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 400 Bad Request\", function () {\r",
+									"    pm.response.to.have.status(400);\r",
+									"});\r",
+									"\r",
+									"pm.test(\"Response body is a valid JSON\", function () {\r",
+									"    pm.response.to.be.json;\r",
+									"});\r",
+									"\r",
+									"pm.test(\"Response contains correct error message for password mismatch\", function () {\r",
+									"    const jsonData = pm.response.json();\r",
+									"    pm.expect(jsonData.error).to.eql(\"Mật khẩu và xác nhận mật khẩu không khớp\");\r",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"fullName\": \"Tester Mismatch\",\r\n  \"email\": \"mismatch-{{$randomInt}}@example.com\",\r\n  \"password\": \"Password@123\",\r\n  \"confirmPassword\": \"Password@456\", \r\n  \"phone\": \"0955667788\",\r\n  \"agreedToTerms\": true\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/auth/register",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"auth",
+								"register"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "[AUTH] Register - Fail (without Agreeing to Terms)",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 400 Bad Request\", function () {\r",
+									"    pm.response.to.have.status(400);\r",
+									"});\r",
+									"\r",
+									"pm.test(\"Response body is a valid JSON\", function () {\r",
+									"    pm.response.to.be.json;\r",
+									"});\r",
+									"\r",
+									"pm.test(\"Response contains correct error message for not agreeing to terms\", function () {\r",
+									"    const jsonData = pm.response.json();\r",
+									"    pm.expect(jsonData.error).to.eql(\"Bạn phải đồng ý với các điều khoản dịch vụ\");\r",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"fullName\": \"Tester No Agree\",\r\n  \"email\": \"no-agree-{{$randomInt}}@example.com\",\r\n  \"password\": \"Password@123\",\r\n  \"confirmPassword\": \"Password@123\",\r\n  \"phone\": \"0922446688\",\r\n  \"agreedToTerms\": false \r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/auth/register",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"auth",
+								"register"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "[AUTH] Register - Fail (Phone Exists)",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 400 Bad Request\", function () {\r",
+									"    pm.response.to.have.status(400);\r",
+									"});\r",
+									"\r",
+									"pm.test(\"Response body is a valid JSON\", function () {\r",
+									"    pm.response.to.be.json;\r",
+									"});\r",
+									"\r",
+									"pm.test(\"Response contains correct error message for duplicate phone\", function () {\r",
+									"    const jsonData = pm.response.json();\r",
+									"    pm.expect(jsonData.error).to.eql(\"Số điện thoại đã tồn tại\");\r",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"fullName\": \"Another Tester Phone\",\r\n  \"email\": \"another-tester-{{$randomInt}}@example.com\",\r\n  \"phone\": \"0366621187\", \r\n  \"password\": \"Password@123\",\r\n  \"confirmPassword\": \"Password@123\",\r\n  \"agreedToTerms\": true\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/auth/register",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"auth",
+								"register"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "[AUTH] Register - Fail (Empty Information)",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 400 Bad Request\", function () {\r",
+									"    pm.response.to.have.status(400);\r",
+									"});\r",
+									"\r",
+									"pm.test(\"Response contains validation error message\", function () {\r",
+									"    const jsonData = pm.response.json();\r",
+									"    pm.expect(jsonData.error).to.not.be.empty;\r",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"fullName\": \"\", \r\n  \"email\": \"empty-name-{{$randomInt}}@example.com\",\r\n  \"phone\": \"0933445566\",\r\n  \"password\": \"Password@123\",\r\n  \"confirmPassword\": \"Password@123\",\r\n  \"agreedToTerms\": true\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/auth/register",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"auth",
+								"register"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "[AUTH] Login - Success (Renter)",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code should be 200 OK\", function () {\r",
+									"    pm.response.to.have.status(200);\r",
+									"});\r",
+									"\r",
+									"pm.test(\"Response body must contain an auth token\", function () {\r",
+									"    const responseData = pm.response.json();\r",
+									"    pm.expect(responseData.token).to.be.a('string').and.not.be.empty;\r",
+									"    pm.collectionVariables.set(\"renter_token\", responseData.token);\r",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"identifier\": \"renter@example.com\",\r\n  \"password\": \"Password@123\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/auth/login",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"auth",
+								"login"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "[AUTH] Login - Success (Staff)",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code should be 200 OK\", function () {\r",
+									"    pm.response.to.have.status(200);\r",
+									"});\r",
+									"\r",
+									"pm.test(\"Response body must contain an auth token\", function () {\r",
+									"    const responseData = pm.response.json();\r",
+									"    pm.expect(responseData.token).to.be.a('string').and.not.be.empty;\r",
+									"    pm.collectionVariables.set(\"staff_token\", responseData.token);\r",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"identifier\": \"staff@example.com\",\r\n  \"password\": \"Password@123\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/auth/login",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"auth",
+								"login"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "[AUTH] Login - Success (Admin)",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code should be 200 OK\", function () {\r",
+									"    pm.response.to.have.status(200);\r",
+									"});\r",
+									"\r",
+									"pm.test(\"Response body must contain an auth token\", function () {\r",
+									"    const responseData = pm.response.json();\r",
+									"    pm.expect(responseData.token).to.be.a('string').and.not.be.empty;\r",
+									"    pm.collectionVariables.set(\"admin_token\", responseData.token);\r",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"identifier\": \"admin@example.com\",\r\n  \"password\": \"Password@123\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/auth/login",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"auth",
+								"login"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "[AUTH] Login - Success (Approved Renter)",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code should be 200 OK\", function () {\r",
+									"    pm.response.to.have.status(200);\r",
+									"});\r",
+									"\r",
+									"pm.test(\"Response body must contain an auth token\", function () {\r",
+									"    const responseData = pm.response.json();\r",
+									"    pm.expect(responseData.token).to.be.a('string').and.not.be.empty;\r",
+									"    pm.collectionVariables.set(\"approved_renter_token\", responseData.token);\r",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"identifier\": \"ltth3605@gmail.com\",\r\n  \"password\": \"Password@123\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/auth/login",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"auth",
+								"login"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "[AUTH] Login - Fail (Wrong Password)",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 401 Unauthorized\", function () {\r",
+									"    pm.response.to.have.status(401);\r",
+									"});\r",
+									"\r",
+									"pm.test(\"Response contains correct error message\", function () {\r",
+									"    const responseData = pm.response.json();\r",
+									"    pm.expect(responseData.error).to.eql(\"Mật khẩu không chính xác\");\r",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"identifier\": \"admin@example.com\",\r\n  \"password\": \"Password@123\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/auth/login",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"auth",
+								"login"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "[AUTH] Login - Fail (Inactive Account)",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 403 Forbidden\", function () {\r",
+									"    pm.response.to.have.status(403);\r",
+									"});\r",
+									"\r",
+									"pm.test(\"Response contains correct error message for inactive account\", function () {\r",
+									"    const jsonData = pm.response.json();\r",
+									"    pm.expect(jsonData.error).to.eql(\"Tài khoản đã bị khóa hoặc chưa được kích hoạt.\");\r",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"identifier\": \"locked_renter@example.com\",\r\n  \"password\": \"Password@123\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/auth/login",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"auth",
+								"login"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "[PROFILE] Get My Profile - Success",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code should be 200 OK\", function () {\r",
+									"    pm.response.to.have.status(200);\r",
+									"});\r",
+									"\r",
+									"pm.test(\"Profile data should contain user's email and fullName\", function () {\r",
+									"    const responseData = pm.response.json();\r",
+									"    pm.expect(responseData.email).to.eql(\"renter@example.com\"); \r",
+									"    pm.expect(responseData.fullName).to.not.be.empty;\r",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{renter_token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/profile/me",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"profile",
+								"me"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "[PROFILE] Get My Profile - Fail (No Token)",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code should be 401 Unauthorized\", function () {\r",
+									"    pm.response.to.have.status(401);\r",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/profile/me",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"profile",
+								"me"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "[PROFILE] Update Basic Info - Success",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code should be 200 OK\", function () {\r",
+									"    pm.response.to.have.status(200);\r",
+									"});\r",
+									"\r",
+									"pm.test(\"Response contains success message and updated user data\", function () {\r",
+									"    const responseData = pm.response.json();\r",
+									"    pm.expect(responseData.message).to.eql(\"Cập nhật thông tin thành công\");\r",
+									"    pm.expect(responseData.user.fullName).to.eql(\"Renter Updated Name\");\r",
+									"    pm.expect(responseData.user.phone).to.eql(\"0999888777\");\r",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{renter_token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"fullName\": \"Renter Updated Name\",\r\n  \"phone\": \"0999888777\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/profile/update",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"profile",
+								"update"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "[AUTH] Logout",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code should be 200 OK\", function () {\r",
+									"    pm.response.to.have.status(200);\r",
+									"});\r",
+									"\r",
+									"pm.test(\"Response should contain the correct logout message\", function () {\r",
+									"    const responseData = pm.response.json();\r",
+									"    pm.expect(responseData.message).to.eql(\"Đã đăng xuất thành công\");\r",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{renter_token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/auth/logout",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"auth",
+								"logout"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "[AUTH] Forgot Password - Request OTP",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200 OK\", function () {\r",
+									"    pm.response.to.have.status(200);\r",
+									"});\r",
+									"\r",
+									"pm.test(\"Response contains confirmation message\", function () {\r",
+									"    const jsonData = pm.response.json();\r",
+									"    pm.expect(jsonData.message).to.eql(\"OTP đã được gửi tới email (có hiệu lực 5 phút)\");\r",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"email\": \"ltth3605@gmail.com\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/auth/forgot-password",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"auth",
+								"forgot-password"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "[AUTH] Forgot Password - Reset Password",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200 OK\", function () {\r",
+									"    pm.response.to.have.status(200);\r",
+									"});\r",
+									"\r",
+									"pm.test(\"Response confirms successful password reset\", function () {\r",
+									"    const jsonData = pm.response.json();\r",
+									"    pm.expect(jsonData.message).to.eql(\"Đặt lại mật khẩu thành công\");\r",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"otp\": \"895667\",\r\n  \"newPassword\": \"New@2025\",\r\n  \"confirmPassword\": \"New@2025\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/auth/reset-password",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"auth",
+								"reset-password"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "2. Admin Flow",
+			"item": [
+				{
+					"name": "Station Management",
+					"item": [
+						{
+							"name": "[ADMIN] Create Station - Success",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"pm.test(\"Status code is 200 OK\", function () {\r",
+											"    pm.response.to.have.status(200);\r",
+											"});\r",
+											"\r",
+											"\r",
+											"pm.test(\"Response body contains a valid stationId\", function () {\r",
+											"    const responseData = pm.response.json();\r",
+											"    pm.expect(responseData.stationId).to.be.a('number');\r",
+											"    pm.collectionVariables.set(\"stationId\", responseData.stationId);\r",
+											"});"
+										],
+										"type": "text/javascript",
+										"packages": {},
+										"requests": {}
+									}
+								}
+							],
+							"request": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n  \"name\": \"Trạm Evolve - Quận {{$randomInt}}\",\r\n  \"address\": \"{{$randomStreetAddress}}\",\r\n  \"openingHours\": \"07:00 - 22:00\",\r\n  \"hotline\": \"1900{{$randomInt}}\",\r\n  \"description\": \"Trạm mới dùng để thử nghiệm.\"\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseUrl}}/api/admin/stations",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"api",
+										"admin",
+										"stations"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "[ADMIN] Get All Station - Success",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"pm.test(\"Status code is 200 OK\", function () {\r",
+											"    pm.response.to.have.status(200);\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Response body is an array\", function () {\r",
+											"    const responseData = pm.response.json();\r",
+											"    pm.expect(responseData).to.be.an('array');\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Each station object in the array has the correct structure\", function () {\r",
+											"    const responseData = pm.response.json();\r",
+											"    if (responseData.length > 0) {\r",
+											"        const firstStation = responseData[0];\r",
+											"        pm.expect(firstStation).to.have.property('stationId');\r",
+											"        pm.expect(firstStation).to.have.property('name');\r",
+											"        pm.expect(firstStation).to.have.property('address');\r",
+											"        pm.expect(firstStation).to.have.property('status');\r",
+											"    }\r",
+											"});"
+										],
+										"type": "text/javascript",
+										"packages": {},
+										"requests": {}
+									}
+								}
+							],
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{baseUrl}}/api/admin/stations",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"api",
+										"admin",
+										"stations"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "[ADMIN] Get Station By ID - Success",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"pm.test(\"Status code is 200 OK\", function () {\r",
+											"    pm.response.to.have.status(200);\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Station ID in response matches the requested ID\", function () {\r",
+											"    const responseData = pm.response.json();\r",
+											"    const requestedStationId = pm.collectionVariables.get(\"stationId\");\r",
+											"    pm.expect(responseData.stationId).to.eql(parseInt(requestedStationId));\r",
+											"});"
+										],
+										"type": "text/javascript",
+										"packages": {},
+										"requests": {}
+									}
+								}
+							],
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{baseUrl}}/api/stations/{{stationId}}",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"api",
+										"stations",
+										"{{stationId}}"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "[ADMIN] Get Station By ID - Fail (Not Found)",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"pm.test(\"Status code is 404 Not Found\", function () {\r",
+											"    pm.response.to.have.status(404);\r",
+											"});"
+										],
+										"type": "text/javascript",
+										"packages": {},
+										"requests": {}
+									}
+								}
+							],
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{baseUrl}}/api/stations/999999",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"api",
+										"stations",
+										"999999"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "[ADMIN] Update Station - Success",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"pm.test(\"Status code is 200 OK\", function () {\r",
+											"    pm.response.to.have.status(200);\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Station details are updated correctly\", function () {\r",
+											"    const responseData = pm.response.json();\r",
+											"    pm.expect(responseData.name).to.eql(\"Evolve Station - Updated Name\");\r",
+											"    pm.expect(responseData.status).to.eql(\"MAINTENANCE\");\r",
+											"});"
+										],
+										"type": "text/javascript",
+										"packages": {},
+										"requests": {}
+									}
+								}
+							],
+							"request": {
+								"method": "PUT",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n  \"name\": \"Evolve Station - Updated Name\",\r\n  \"status\": \"ACTIVE\"\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseUrl}}/api/admin/stations/{{stationId}}",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"api",
+										"admin",
+										"stations",
+										"{{stationId}}"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "[ADMIN] Delete Station - Fail (Vehicle Exists)",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"pm.test(\"Status code is 400 Bad Request\", function () {\r",
+											"    pm.response.to.have.status(400);\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Response contains correct error message\", function () {\r",
+											"    const responseData = pm.response.json();\r",
+											"    pm.expect(responseData.error).to.include(\"Không thể xóa trạm\");\r",
+											"});"
+										],
+										"type": "text/javascript",
+										"packages": {},
+										"requests": {}
+									}
+								}
+							],
+							"request": {
+								"method": "DELETE",
+								"header": [],
+								"url": {
+									"raw": "{{baseUrl}}/api/admin/stations/1",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"api",
+										"admin",
+										"stations",
+										"1"
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "Model Management",
+					"item": [
+						{
+							"name": "[ADMIN] Create Model - Success",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"pm.test(\"Status code is 200 OK\", function () {\r",
+											"    pm.response.to.have.status(200);\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Response contains a valid modelId and save it to collectionVariables\", function () {\r",
+											"    const responseData = pm.response.json();\r",
+											"    pm.expect(responseData.modelId).to.be.a('number');\r",
+											"    pm.collectionVariables.set(\"modelId\", responseData.modelId);\r",
+											"});"
+										],
+										"type": "text/javascript",
+										"packages": {},
+										"requests": {}
+									}
+								}
+							],
+							"request": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "formdata",
+									"formdata": [
+										{
+											"key": "modelName",
+											"value": "VinFast Feliz S",
+											"type": "text"
+										},
+										{
+											"key": "vehicleType",
+											"value": "MOTORBIKE",
+											"type": "text"
+										},
+										{
+											"key": "seatCount",
+											"value": "2",
+											"type": "text"
+										},
+										{
+											"key": "batteryCapacity",
+											"value": "3.5",
+											"type": "text"
+										},
+										{
+											"key": "rangeKm",
+											"value": "198",
+											"type": "text"
+										},
+										{
+											"key": "features",
+											"value": "Smartkey, Full LED, Cốp rộng 25L",
+											"type": "text"
+										},
+										{
+											"key": "pricePerHour",
+											"value": "35000",
+											"type": "text"
+										},
+										{
+											"key": "initialValue",
+											"value": "60000000",
+											"type": "text"
+										},
+										{
+											"key": "description",
+											"value": "Mẫu xe máy điện quốc dân, tối ưu cho di chuyển trong thành phố.",
+											"type": "text"
+										},
+										{
+											"key": "images",
+											"type": "file",
+											"src": [
+												"postman-cloud:///1f0b8879-fb80-4b60-a78e-8da9d0595772",
+												"postman-cloud:///1f0b887a-0065-4270-9b2d-822f788e5b70",
+												"postman-cloud:///1f0b887a-012f-4ca0-9543-110ef391e3ee",
+												"postman-cloud:///1f0b887a-017b-4790-ae51-450a78ef8e43",
+												"postman-cloud:///1f0b887a-01bf-4d50-b620-5cdc64e88ab0"
+											]
+										}
+									]
+								},
+								"url": {
+									"raw": "{{baseUrl}}/api/admin/models",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"api",
+										"admin",
+										"models"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "[PUBLIC] Get All Models - Success (with Search)",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"pm.test(\"Status code is 200 OK\", function () {\r",
+											"    pm.response.to.have.status(200);\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Response body is an array\", function () {\r",
+											"    const responseData = pm.response.json();\r",
+											"    pm.expect(responseData).to.be.an('array');\r",
+											"});\r",
+											"\r",
+											"pm.test(\"The newly created model exists in the list\", function() {\r",
+											"    const responseData = pm.response.json();\r",
+											"    const newModelId = pm.collectionVariables.get(\"modelId\");\r",
+											"    const foundModel = responseData.find(model => model.modelId == newModelId);\r",
+											"    pm.expect(foundModel).to.not.be.undefined;\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Each model object in the array has the new 'imagePaths' array\", function () {\r",
+											"    const responseData = pm.response.json();\r",
+											"    if (responseData.length > 0) {\r",
+											"        const firstModel = responseData[0];\r",
+											"        pm.expect(firstModel).to.have.property('imagePaths');\r",
+											"        pm.expect(firstModel.imagePaths).to.be.an('array');\r",
+											"    }\r",
+											"});"
+										],
+										"type": "text/javascript",
+										"packages": {},
+										"requests": {}
+									}
+								}
+							],
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{baseUrl}}/api/admin/models?keyword=vf",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"api",
+										"admin",
+										"models"
+									],
+									"query": [
+										{
+											"key": "keyword",
+											"value": "vf"
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "[ADMIN] Get Model By ID - Success",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"pm.test(\"Status code is 200 OK\", function () {\r",
+											"    pm.response.to.have.status(200);\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Response is for the correct model and has the new imagePaths structure\", function () {\r",
+											"    const responseData = pm.response.json();\r",
+											"    const requestedId = parseInt(pm.collectionVariables.get(\"modelId\"));\r",
+											"    pm.expect(responseData.modelId).to.eql(requestedId);\r",
+											"    pm.expect(responseData).to.have.property('imagePaths');\r",
+											"    pm.expect(responseData.imagePaths).to.be.an('array');\r",
+											"});"
+										],
+										"type": "text/javascript",
+										"packages": {},
+										"requests": {}
+									}
+								}
+							],
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{baseUrl}}/api/admin/models/{{modelId}}",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"api",
+										"admin",
+										"models",
+										"{{modelId}}"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "[ADMIN] Update Model - Success",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"pm.test(\"Status code is 200 OK\", function () {\r",
+											"    pm.response.to.have.status(200);\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Model details are updated correctly\", function () {\r",
+											"    const responseData = pm.response.json();\r",
+											"    pm.expect(responseData.model.pricePerHour).to.eql(40000);\r",
+											"    pm.expect(responseData.model.description).to.include(\"(Giá cập nhật)\");\r",
+											"});"
+										],
+										"type": "text/javascript",
+										"packages": {},
+										"requests": {}
+									}
+								}
+							],
+							"request": {
+								"method": "PUT",
+								"header": [],
+								"body": {
+									"mode": "formdata",
+									"formdata": [
+										{
+											"key": "pricePerHour",
+											"value": "30000",
+											"type": "text"
+										},
+										{
+											"key": "description",
+											"value": "Mẫu xe máy điện quốc dân, tối ưu cho di chuyển trong thành phố. (Giảm giá)",
+											"type": "text"
+										}
+									]
+								},
+								"url": {
+									"raw": "{{baseUrl}}/api/admin/models/{{modelId}}",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"api",
+										"admin",
+										"models",
+										"{{modelId}}"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "[ADMIN] Delete Model - Fail (Vehicle Exists)",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"pm.test(\"Status code is 400 Bad Request (delete blocked)\", function () {",
+											"    pm.response.to.have.status(400);",
+											"});",
+											"",
+											"pm.test(\"Response has 'error' message\", function () {",
+											"    let json;",
+											"    try {",
+											"        json = pm.response.json();",
+											"    } catch (e) {",
+											"        pm.expect.fail(\"Response is not valid JSON: \" + e.message);",
+											"    }",
+											"    pm.expect(json).to.be.an(\"object\");",
+											"    pm.expect(json).to.have.property(\"error\");",
+											"    pm.expect(json.error).to.be.a(\"string\");",
+											"    pm.expect(json.error).to.include(\"Không thể xóa model\");",
+											"});",
+											""
+										],
+										"type": "text/javascript",
+										"packages": {},
+										"requests": {}
+									}
+								}
+							],
+							"request": {
+								"method": "DELETE",
+								"header": [],
+								"url": {
+									"raw": "{{baseUrl}}/api/admin/models/1",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"api",
+										"admin",
+										"models",
+										"1"
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "Vehicle Management",
+					"item": [
+						{
+							"name": "[ADMIN] Create Vehicle - Success",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"pm.test(\"Status code is 200 OK\", function () {\r",
+											"    pm.response.to.have.status(200);\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Response contains a valid vehicleId and save it to collectionVariables\", function () {\r",
+											"    const responseData = pm.response.json();\r",
+											"    pm.expect(responseData.vehicleId).to.be.a('number');\r",
+											"    pm.collectionVariables.set(\"vehicleId\", responseData.vehicleId);\r",
+											"});"
+										],
+										"type": "text/javascript",
+										"packages": {},
+										"requests": {}
+									}
+								}
+							],
+							"request": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n  \"licensePlate\": \"59S3-{{$randomInt}}\",\r\n  \"batteryLevel\": 98.5,\r\n  \"modelId\": {{modelId}},\r\n  \"stationId\": {{stationId}},\r\n  \"currentMileage\": 1500,\r\n  \"status\": \"AVAILABLE\",\r\n  \"condition\": \"GOOD\"\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseUrl}}/api/admin/vehicles",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"api",
+										"admin",
+										"vehicles"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "[ADMIN] Get All Vehicles - Success",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"pm.test(\"Status code is 200 OK\", function () {\r",
+											"    pm.response.to.have.status(200);\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Response body is an array\", function () {\r",
+											"    const responseData = pm.response.json();\r",
+											"    pm.expect(responseData).to.be.an('array');\r",
+											"});\r",
+											"\r",
+											"pm.test(\"The newly created vehicle exists in the list\", function() {\r",
+											"    const responseData = pm.response.json();\r",
+											"    const newVehicleId = pm.collectionVariables.get(\"vehicleId\");\r",
+											"    const foundVehicle = responseData.find(vehicle => vehicle.vehicleId == newVehicleId);\r",
+											"    pm.expect(foundVehicle).to.not.be.undefined;\r",
+											"});"
+										],
+										"type": "text/javascript",
+										"packages": {},
+										"requests": {}
+									}
+								}
+							],
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{baseUrl}}/api/admin/vehicles",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"api",
+										"admin",
+										"vehicles"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "[ADMIN] Get Vehicle By ID - Success",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"pm.test(\"Status code is 200 OK\", function () {\r",
+											"    pm.response.to.have.status(200);\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Response is for the correct vehicle\", function () {\r",
+											"    const responseData = pm.response.json();\r",
+											"    const requestedId = parseInt(pm.collectionVariables.get(\"vehicleId\"));\r",
+											"    pm.expect(responseData.vehicleId).to.eql(requestedId);\r",
+											"});"
+										],
+										"type": "text/javascript",
+										"packages": {},
+										"requests": {}
+									}
+								}
+							],
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{baseUrl}}/api/admin/vehicles/{{vehicleId}}",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"api",
+										"admin",
+										"vehicles",
+										"{{vehicleId}}"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "[ADMIN] Update Vehicle - Success",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"pm.test(\"Status code is 200 OK\", function () {\r",
+											"    pm.response.to.have.status(200);\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Vehicle details are updated correctly\", function () {\r",
+											"    const responseData = pm.response.json();\r",
+											"    pm.expect(responseData.message).to.eql(\"Xe đã được cập nhật thành công!\");\r",
+											"});"
+										],
+										"type": "text/javascript",
+										"packages": {},
+										"requests": {}
+									}
+								}
+							],
+							"request": {
+								"method": "PUT",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n  \"status\": \"AVAILABLE\",\r\n  \"newCondition\": \"GOOD\",\r\n  \"currentMileage\": 1550,\r\n  \"batteryLevel\": 80\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseUrl}}/api/admin/vehicles/{{vehicleId}}",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"api",
+										"admin",
+										"vehicles",
+										"{{vehicleId}}"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "[ADMIN] Delete Vehicle - Fail (Rented Status)",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"pm.test(\"Status code is 400 Bad Request\", function () {\r",
+											"    pm.response.to.have.status(400);\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Response contains correct error message\", function () {\r",
+											"    const responseData = pm.response.json();\r",
+											"    pm.expect(responseData.error).to.include(\"Không thể xóa xe đang trong trạng thái 'RENTED'\");\r",
+											"});"
+										],
+										"type": "text/javascript",
+										"packages": {},
+										"requests": {}
+									}
+								}
+							],
+							"request": {
+								"method": "DELETE",
+								"header": [],
+								"url": {
+									"raw": "{{baseUrl}}/api/admin/vehicles/4",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"api",
+										"admin",
+										"vehicles",
+										"4"
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "User Management",
+					"item": [
+						{
+							"name": "[ADMIN] Get All Users - Success",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"pm.test(\"Status code is 200 OK\", function () {\r",
+											"    pm.response.to.have.status(200);\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Response body is an array\", function () {\r",
+											"    const responseData = pm.response.json();\r",
+											"    pm.expect(responseData).to.be.an('array');\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Find an EV_RENTER user and save their ID\", function() {\r",
+											"    const responseData = pm.response.json();\r",
+											"    const renterUser = responseData.find(user => \r",
+											"        user.role.roleName === \"EV_RENTER\" && \r",
+											"        user.userId != pm.collectionVariables.get(\"userId_to_manage\")\r",
+											"    );\r",
+											"\r",
+											"    if (renterUser) {\r",
+											"        pm.collectionVariables.set(\"userId_to_make_staff\", renterUser.userId);\r",
+											"    }\r",
+											"});"
+										],
+										"type": "text/javascript",
+										"packages": {},
+										"requests": {}
+									}
+								}
+							],
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{baseUrl}}/api/admin/users",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"api",
+										"admin",
+										"users"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "[ADMIN] Get User By ID - Success",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"pm.test(\"Status code is 200 OK\", function () {\r",
+											"    pm.response.to.have.status(200);\r",
+											"});\r",
+											"\r",
+											"pm.test(\"User ID in response matches the requested ID\", function () {\r",
+											"    const responseData = pm.response.json();\r",
+											"    const requestedUserId = pm.collectionVariables.get(\"userId_to_manage\");\r",
+											"    pm.expect(responseData.userId).to.eql(parseInt(requestedUserId));\r",
+											"});"
+										],
+										"type": "text/javascript",
+										"packages": {},
+										"requests": {}
+									}
+								}
+							],
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{baseUrl}}/api/admin/users/{{userId_to_manage}}",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"api",
+										"admin",
+										"users",
+										"{{userId_to_manage}}"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "[ADMIN] Activate User Account - Success",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"pm.test(\"Status code is 200 OK\", function () {\r",
+											"    pm.response.to.have.status(200);\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Response confirms the new status is INACTIVE\", function () {\r",
+											"    const responseData = pm.response.json();\r",
+											"    pm.expect(responseData.newStatus).to.eql(\"ACTIVE\");\r",
+											"    pm.expect(responseData.userId).to.eql(parseInt(pm.collectionVariables.get(\"userId_to_manage\")));\r",
+											"});"
+										],
+										"type": "text/javascript",
+										"packages": {},
+										"requests": {}
+									}
+								}
+							],
+							"request": {
+								"method": "PATCH",
+								"header": [],
+								"url": {
+									"raw": "{{baseUrl}}/api/admin/users/{{userId_to_manage}}/status?status=ACTIVE",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"api",
+										"admin",
+										"users",
+										"{{userId_to_manage}}",
+										"status"
+									],
+									"query": [
+										{
+											"key": "status",
+											"value": "ACTIVE"
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "[ADMIN] Update User Role (to Staff) - Success",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"pm.test(\"Status code is 200 OK\", function () {\r",
+											"    pm.response.to.have.status(200);\r",
+											"});\r",
+											"\r",
+											"pm.test(\"User's role is correctly updated to STAFF\", function () {\r",
+											"    const responseData = pm.response.json();\r",
+											"    pm.expect(responseData.role.roleName).to.eql(\"STAFF\");\r",
+											"});"
+										],
+										"type": "text/javascript",
+										"packages": {},
+										"requests": {}
+									}
+								}
+							],
+							"request": {
+								"method": "PUT",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n  \"roleId\": 2 \r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseUrl}}/api/admin/users/{{userId_to_make_staff}}/role",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"api",
+										"admin",
+										"users",
+										"{{userId_to_make_staff}}",
+										"role"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "[ADMIN] Assign Staff to Station 4 (Just Created) - Success",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"pm.test(\"Status code is 200 OK\", function () {\r",
+											"    pm.response.to.have.status(200);\r",
+											"});\r",
+											"\r",
+											"pm.test(\"User's station is correctly updated\", function () {\r",
+											"    const responseData = pm.response.json();\r",
+											"    const assignedStationId = pm.collectionVariables.get(\"stationId\");\r",
+											"\r",
+											"    pm.expect(responseData.station).to.not.be.null;\r",
+											"    pm.expect(responseData.station.stationId).to.eql(parseInt(assignedStationId));\r",
+											"});"
+										],
+										"type": "text/javascript",
+										"packages": {},
+										"requests": {}
+									}
+								}
+							],
+							"request": {
+								"method": "PUT",
+								"header": [],
+								"url": {
+									"raw": "{{baseUrl}}/api/admin/{{userId_staff}}/station/{{stationId}}",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"api",
+										"admin",
+										"{{userId_staff}}",
+										"station",
+										"{{stationId}}"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "[ADMIN] Get Staff by Station - Success",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"pm.test(\"Status code is 200 OK\", function () {\r",
+											"    pm.response.to.have.status(200);\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Response is an array\", function () {\r",
+											"    const responseData = pm.response.json();\r",
+											"    pm.expect(responseData).to.be.an('array');\r",
+											"});"
+										],
+										"type": "text/javascript",
+										"packages": {},
+										"requests": {}
+									}
+								}
+							],
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{baseUrl}}/api/admin/staff/station/{{stationId}}",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"api",
+										"admin",
+										"staff",
+										"station",
+										"{{stationId}}"
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "Reporting & Analytics",
+					"item": [
+						{
+							"name": "[ADMIN] Get Revenue Report (All Stations) - Success",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"pm.test(\"Status code is 200 OK\", function () {\r",
+											"    pm.response.to.have.status(200);\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Report has the correct structure\", function () {\r",
+											"    const responseData = pm.response.json();\r",
+											"    pm.expect(responseData).to.have.property('stationName', \"Tất cả trạm\");\r",
+											"    pm.expect(responseData).to.have.property('totalBookingRevenue');\r",
+											"    pm.expect(responseData).to.have.property('totalPenaltyRevenue');\r",
+											"    pm.expect(responseData).to.have.property('totalRevenue');\r",
+											"    pm.expect(responseData).to.have.property('totalTransactions');\r",
+											"});"
+										],
+										"type": "text/javascript",
+										"packages": {},
+										"requests": {}
+									}
+								}
+							],
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{baseUrl}}/api/admin/revenue?from=2025-01-01&to=2025-12-31",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"api",
+										"admin",
+										"revenue"
+									],
+									"query": [
+										{
+											"key": "from",
+											"value": "2025-01-01"
+										},
+										{
+											"key": "to",
+											"value": "2025-12-31"
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "[ADMIN] Get Vehicle Stats (By Station) - Success",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"pm.test(\"Status code is 200 OK\", function () {\r",
+											"    pm.response.to.have.status(200);\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Stats report has the correct structure\", function () {\r",
+											"    const responseData = pm.response.json();\r",
+											"    pm.expect(responseData).to.have.property('stationId');\r",
+											"    pm.expect(responseData).to.have.property('totalVehicles');\r",
+											"    pm.expect(responseData).to.have.property('vehicleCounts');\r",
+											"    pm.expect(responseData.vehicleCounts).to.have.property('AVAILABLE');\r",
+											"});"
+										],
+										"type": "text/javascript",
+										"packages": {},
+										"requests": {}
+									}
+								}
+							],
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{baseUrl}}/api/vehicles/station/{{stationId}}/stats",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"api",
+										"vehicles",
+										"station",
+										"{{stationId}}",
+										"stats"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "[ADMIN] Get Peak Hour Stats - Success",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"pm.test(\"Status code is 200 OK\", () => pm.response.to.have.status(200));\r",
+											"pm.test(\"Report has correct structure\", function () {\r",
+											"    const d = pm.response.json();\r",
+											"    pm.expect(d).to.have.property('totalRentals');\r",
+											"    pm.expect(d).to.have.property('peakHour');\r",
+											"    pm.expect(d).to.have.property('data').and.to.be.an('array');\r",
+											"});"
+										],
+										"type": "text/javascript",
+										"packages": {},
+										"requests": {}
+									}
+								}
+							],
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{baseUrl}}/api/admin/statistics/peak-hour?fromDate=2025-01-01&toDate=2025-12-31",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"api",
+										"admin",
+										"statistics",
+										"peak-hour"
+									],
+									"query": [
+										{
+											"key": "fromDate",
+											"value": "2025-01-01"
+										},
+										{
+											"key": "toDate",
+											"value": "2025-12-31"
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "[ADMIN] Get All Station Reports",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"pm.test(\"Status code is 200 OK\", () => pm.response.to.have.status(200));\r",
+											"pm.test(\"Response is an array\", () => pm.expect(pm.response.json()).to.be.an('array'));\r",
+											"pm.test(\"Report item has correct structure\", function () {\r",
+											"    const d = pm.response.json();\r",
+											"    if (d.length > 0) {\r",
+											"    pm.expect(d[0]).to.have.property('stationName');\r",
+											"    pm.expect(d[0]).to.have.property('AVAILABLE');\r",
+											"    pm.expect(d[0]).to.have.property('RENTED');\r",
+											"    pm.expect(d[0]).to.have.property('demandLevel');\r",
+											"    }\r",
+											"});"
+										],
+										"type": "text/javascript",
+										"packages": {},
+										"requests": {}
+									}
+								}
+							],
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{baseUrl}}/api/admin/stations/report",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"api",
+										"admin",
+										"stations",
+										"report"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "[ADMIN] Get All Vehicle History - Success",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"pm.test(\"Status code is 200 OK\", () => pm.response.to.have.status(200));\r",
+											"pm.test(\"Response is an array\", () => pm.expect(pm.response.json()).to.be.an('array'));"
+										],
+										"type": "text/javascript",
+										"packages": {},
+										"requests": {}
+									}
+								}
+							],
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{baseUrl}}/api/admin/vehicle-history",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"api",
+										"admin",
+										"vehicle-history"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "[ADMIN] Get History by Vehicle ID - Success",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"pm.test(\"Status code is 200 OK\", () => pm.response.to.have.status(200));\r",
+											"pm.test(\"Response is an array\", () => pm.expect(pm.response.json()).to.be.an('array'));"
+										],
+										"type": "text/javascript",
+										"packages": {},
+										"requests": {}
+									}
+								}
+							],
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{baseUrl}}/api/admin/vehicle-history/vehicle/{{vehicleId}}",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"api",
+										"admin",
+										"vehicle-history",
+										"vehicle",
+										"{{vehicleId}}"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "[ADMIN] Get History by Renter ID - Success",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"pm.test(\"Status code is 200 OK\", () => pm.response.to.have.status(200));\r",
+											"pm.test(\"Response is an array\", () => pm.expect(pm.response.json()).to.be.an('array'));"
+										],
+										"type": "text/javascript",
+										"packages": {},
+										"requests": {}
+									}
+								}
+							],
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{baseUrl}}/api/admin/vehicle-history/renter/{{userId_renter}}",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"api",
+										"admin",
+										"vehicle-history",
+										"renter",
+										"{{userId_renter}}"
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "[ADMIN] Delete Vehicle - Success",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200 OK\", function () {\r",
+									"    pm.response.to.have.status(200);\r",
+									"});\r",
+									"\r",
+									"pm.test(\"Response contains success message\", function () {\r",
+									"    const responseData = pm.response.json();\r",
+									"    pm.expect(responseData.message).to.eql(\"Xe với ID \" + pm.collectionVariables.get(\"vehicleId\") + \" đã được xóa thành công!\");\r",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/admin/vehicles/{{vehicleId}}",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"admin",
+								"vehicles",
+								"{{vehicleId}}"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "[ADMIN] Delete Model - Success",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200 OK\", function () {\r",
+									"    pm.response.to.have.status(200);\r",
+									"});\r",
+									"\r",
+									"pm.test(\"Response contains success message\", function () {\r",
+									"    const responseData = pm.response.json();\r",
+									"    pm.expect(responseData.message).to.include(\"đã được xóa thành công\");\r",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/admin/models/{{modelId}}",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"admin",
+								"models",
+								"{{modelId}}"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "[ADMIN] Delete Station - Success",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200 OK\", function () {\r",
+									"    pm.response.to.have.status(200);\r",
+									"});\r",
+									"\r",
+									"pm.test(\"Response contains success message\", function () {\r",
+									"    const responseData = pm.response.json();\r",
+									"    pm.expect(responseData.message).to.include(\"đã được xóa thành công\");\r",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/admin/stations/{{stationId}}",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"admin",
+								"stations",
+								"{{stationId}}"
+							]
+						}
+					},
+					"response": []
+				}
+			],
+			"auth": {
+				"type": "bearer",
+				"bearer": [
+					{
+						"key": "token",
+						"value": "{{admin_token}}",
+						"type": "string"
+					}
+				]
+			},
+			"event": [
+				{
+					"listen": "prerequest",
+					"script": {
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {},
+						"exec": [
+							""
+						]
+					}
+				},
+				{
+					"listen": "test",
+					"script": {
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {},
+						"exec": [
+							""
+						]
+					}
+				}
+			]
+		},
+		{
+			"name": "3. Renter Flow",
+			"item": [
+				{
+					"name": "Public & Search",
+					"item": [
+						{
+							"name": "[PUBLIC] Get All Stations",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"pm.test(\"Status code is 200 OK\", function () {\r",
+											"    pm.response.to.have.status(200);\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Response body is an array\", function () {\r",
+											"    const responseData = pm.response.json();\r",
+											"    pm.expect(responseData).to.be.an('array');\r",
+											"});\r",
+											"\r",
+											"pm.test(\"The test station is included in the list\", function() {\r",
+											"    const responseData = pm.response.json();\r",
+											"    const testStationId = pm.collectionVariables.get(\"stationId\");\r",
+											"    const found = responseData.find(s => s.stationId == testStationId);\r",
+											"    pm.expect(found).to.not.be.undefined;\r",
+											"});"
+										],
+										"type": "text/javascript",
+										"packages": {},
+										"requests": {}
+									}
+								}
+							],
+							"request": {
+								"auth": {
+									"type": "noauth"
+								},
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{baseUrl}}/api/stations",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"api",
+										"stations"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "[PUBLIC] Get Station Detail - Success",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"pm.test(\"Status code is 200 OK\", function () {\r",
+											"    pm.response.to.have.status(200);\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Response is for the correct station\", function () {\r",
+											"    const responseData = pm.response.json();\r",
+											"    const requestedId = parseInt(pm.collectionVariables.get(\"stationId\"));\r",
+											"    pm.expect(responseData.stationId).to.eql(requestedId);\r",
+											"});"
+										],
+										"type": "text/javascript",
+										"packages": {},
+										"requests": {}
+									}
+								}
+							],
+							"request": {
+								"auth": {
+									"type": "noauth"
+								},
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{baseUrl}}/api/stations/{{stationId}}",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"api",
+										"stations",
+										"{{stationId}}"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "[PUBLIC] Get Models by Station",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"pm.test(\"Status code is 200 OK\", function () {\r",
+											"    pm.response.to.have.status(200);\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Response body is an array\", function () {\r",
+											"    const responseData = pm.response.json();\r",
+											"    pm.expect(responseData).to.be.an('array');\r",
+											"});\r",
+											""
+										],
+										"type": "text/javascript",
+										"packages": {},
+										"requests": {}
+									}
+								}
+							],
+							"protocolProfileBehavior": {
+								"disableBodyPruning": true
+							},
+							"request": {
+								"auth": {
+									"type": "noauth"
+								},
+								"method": "GET",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseUrl}}/api/stations/{{stationId}}/models?keyword=VinFast",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"api",
+										"stations",
+										"{{stationId}}",
+										"models"
+									],
+									"query": [
+										{
+											"key": "keyword",
+											"value": "VinFast"
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "[PUBLIC] Get Vehicles by Model and Station (As Guest)",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"pm.test(\"Status code is 200 OK\", function () {",
+											"    pm.response.to.have.status(200);",
+											"});",
+											"",
+											"pm.test(\"Response is an array of vehicles\", function () {",
+											"    const responseData = pm.response.json();",
+											"    pm.expect(responseData).to.be.an('array');",
+											"});",
+											"",
+											"pm.test(\"All vehicles have 'reservedByMe' and 'rentedByMe' as false for guest\", function() {",
+											"    const responseData = pm.response.json();",
+											"    const allFalse = responseData.every(vehicle => ",
+											"        vehicle.reservedByMe === false && vehicle.rentedByMe === false",
+											"    );",
+											"    pm.expect(allFalse).to.be.true;",
+											"});",
+											"",
+											"pm.test(\"Save first AVAILABLE vehicleId for booking\", function() {",
+											"    const responseData = pm.response.json();",
+											"    const availableVehicle = responseData.find(v => v.status === \"AVAILABLE\");",
+											"",
+											"    if (availableVehicle) {",
+											"         pm.collectionVariables.set(\"vehicleId_to_book\", availableVehicle.vehicleId);",
+											"         console.log(\"Saved vehicleId for booking: \" + availableVehicle.vehicleId);",
+											"    } else {",
+											"        console.warn(\"No AVAILABLE vehicle found in this model to save for testing.\");",
+											"    }",
+											"});"
+										],
+										"type": "text/javascript",
+										"packages": {},
+										"requests": {}
+									}
+								}
+							],
+							"request": {
+								"auth": {
+									"type": "noauth"
+								},
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{baseUrl}}/api/stations/{{stationId}}/models/{{modelId}}/vehicles",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"api",
+										"stations",
+										"{{stationId}}",
+										"models",
+										"{{modelId}}",
+										"vehicles"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "[PUBLIC] Check Specific Vehicle Availability",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"pm.test(\"Status code is 200 (OK) or 409 (Conflict)\", function () {\r",
+											"    pm.expect(pm.response.code).to.be.oneOf([200, 409]);\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Response body contains 'isAvailable' property\", function () {\r",
+											"    const responseData = pm.response.json();\r",
+											"    pm.expect(responseData).to.have.property('isAvailable');\r",
+											"    pm.expect(responseData).to.have.property('message');\r",
+											"});"
+										],
+										"type": "text/javascript",
+										"packages": {},
+										"requests": {}
+									}
+								}
+							],
+							"request": {
+								"auth": {
+									"type": "noauth"
+								},
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{baseUrl}}/api/vehicles/{{vehicleId_to_book}}/availability?startTime=2025-11-21T10:00:00&endTime=2025-11-21T18:00:00",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"api",
+										"vehicles",
+										"{{vehicleId_to_book}}",
+										"availability"
+									],
+									"query": [
+										{
+											"key": "startTime",
+											"value": "2025-11-21T10:00:00"
+										},
+										{
+											"key": "endTime",
+											"value": "2025-11-21T18:00:00"
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "[PUBLIC] Get Booking Details",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"pm.test(\"Status code is 200 OK\", function () {\r",
+											"    pm.response.to.have.status(200);\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Response body contains booking details\", function () {\r",
+											"    const responseData = pm.response.json();\r",
+											"    const requestedId = parseInt(pm.collectionVariables.get(\"bookingId\"));\r",
+											"    pm.expect(responseData.bookingId).to.eql(requestedId);\r",
+											"    pm.expect(responseData).to.have.property('renterName');\r",
+											"    pm.expect(responseData).to.have.property('vehicleLicensePlate');\r",
+											"});"
+										],
+										"type": "text/javascript",
+										"packages": {},
+										"requests": {}
+									}
+								}
+							],
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{baseUrl}}/api/bookings/{{bookingId}}",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"api",
+										"bookings",
+										"{{bookingId}}"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "[PUBLIC] Get Bank List",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"pm.test(\"Status code is 200 OK\", function () {\r",
+											"    pm.response.to.have.status(200);\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Response is an array and contains bank names\", function () {\r",
+											"    const responseData = pm.response.json();\r",
+											"    pm.expect(responseData).to.be.an('array');\r",
+											"    pm.expect(responseData).to.include(\"Vietcombank\");\r",
+											"    pm.expect(responseData).to.include(\"Techcombank\");\r",
+											"});"
+										],
+										"type": "text/javascript",
+										"packages": {},
+										"requests": {}
+									}
+								}
+							],
+							"request": {
+								"auth": {
+									"type": "noauth"
+								},
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{baseUrl}}/api/utils/banks",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"api",
+										"utils",
+										"banks"
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "Renter Actions",
+					"item": [
+						{
+							"name": "[PROFILE] Upload Verification Docs - Success",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"pm.test(\"Status code is 200 OK\", function () {\r",
+											"    pm.response.to.have.status(200);\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Response message indicates successful submission\", function () {\r",
+											"    const responseData = pm.response.json();\r",
+											"    pm.expect(responseData.message).to.eql(\"Yêu cầu đã gửi. Vui lòng chờ nhân viên xác nhận trong vòng 24 giờ.\");\r",
+											"});"
+										],
+										"type": "text/javascript",
+										"packages": {},
+										"requests": {}
+									}
+								}
+							],
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{renter_token}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "formdata",
+									"formdata": [
+										{
+											"key": "cccd",
+											"value": "012345678912",
+											"type": "text"
+										},
+										{
+											"key": "gplx",
+											"value": "987654321098",
+											"type": "text"
+										},
+										{
+											"key": "cccdFile1",
+											"type": "file",
+											"src": "postman-cloud:///1f0b60fc-23ae-4650-b7bf-348d5919993b"
+										},
+										{
+											"key": "cccdFile2",
+											"type": "file",
+											"src": "postman-cloud:///1f0b60fc-3173-4c90-ac6a-7fa30e61f2ee"
+										},
+										{
+											"key": "gplxFile1",
+											"type": "file",
+											"src": "postman-cloud:///1f0b60fc-46c9-4360-b662-c1bdf91c76a7"
+										},
+										{
+											"key": "gplxFile2",
+											"type": "file",
+											"src": "postman-cloud:///1f0b60fc-58a5-4f70-99e5-d788ec968c22"
+										},
+										{
+											"key": "selfieFile",
+											"type": "file",
+											"src": "postman-cloud:///1f0b60fc-65b4-4400-84f8-26916f27e2bb"
+										}
+									]
+								},
+								"url": {
+									"raw": "{{baseUrl}}/api/profile/verification/upload",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"api",
+										"profile",
+										"verification",
+										"upload"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "[PROFILE] Upload Verification Docs - Fail (Verified User)",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"pm.test(\"Status code is 400 Bad Request\", function () {\r",
+											"    pm.response.to.have.status(400);\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Response message indicates user is already verified\", function () {\r",
+											"    const responseData = pm.response.json();\r",
+											"    pm.expect(responseData.message).to.eql(\"Tài khoản của bạn đã được xác minh trước đó.\");\r",
+											"});"
+										],
+										"type": "text/javascript",
+										"packages": {},
+										"requests": {}
+									}
+								}
+							],
+							"request": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "formdata",
+									"formdata": [
+										{
+											"key": "cccd",
+											"value": "012345678912",
+											"type": "text"
+										},
+										{
+											"key": "gplx",
+											"value": "987654321098",
+											"type": "text"
+										},
+										{
+											"key": "cccdFile1",
+											"type": "file",
+											"src": "postman-cloud:///1f0b60fc-23ae-4650-b7bf-348d5919993b"
+										},
+										{
+											"key": "cccdFile2",
+											"type": "file",
+											"src": "postman-cloud:///1f0b60fc-3173-4c90-ac6a-7fa30e61f2ee"
+										},
+										{
+											"key": "gplxFile1",
+											"type": "file",
+											"src": "postman-cloud:///1f0b60fc-46c9-4360-b662-c1bdf91c76a7"
+										},
+										{
+											"key": "gplxFile2",
+											"type": "file",
+											"src": "postman-cloud:///1f0b60fc-58a5-4f70-99e5-d788ec968c22"
+										},
+										{
+											"key": "selfieFile",
+											"type": "file",
+											"src": "postman-cloud:///1f0b60fc-65b4-4400-84f8-26916f27e2bb"
+										}
+									]
+								},
+								"url": {
+									"raw": "{{baseUrl}}/api/profile/verification/upload",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"api",
+										"profile",
+										"verification",
+										"upload"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "[RENTER] Get My Verification Status",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"pm.test(\"Status code is 200 OK\", function () {",
+											"    pm.response.to.have.status(200);",
+											"});",
+											"",
+											"pm.test(\"User verification status is APPROVED or REJECTED\", function () {",
+											"    const responseData = pm.response.json();",
+											"    pm.expect([\"APPROVED\", \"REJECTED\"]).to.include(responseData.status);",
+											"    if (responseData.status === \"REJECTED\") {",
+											"        pm.expect(responseData).to.have.property(\"reason\");",
+											"        pm.expect(responseData.reason).to.be.a(\"string\").and.not.empty;",
+											"    }",
+											"});"
+										],
+										"type": "text/javascript",
+										"packages": {},
+										"requests": {}
+									}
+								}
+							],
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{baseUrl}}/api/profile/verification/status",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"api",
+										"profile",
+										"verification",
+										"status"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "[PROFILE] Update Profile - Fail (Edit Verified Info)",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"pm.test(\"Status code is 403 Forbidden\", function () {\r",
+											"    pm.response.to.have.status(403);\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Response contains correct error message for editing verified info\", function () {\r",
+											"    const jsonData = pm.response.json();\r",
+											"    pm.expect(jsonData.error).to.eql(\"Thông tin CCCD/GPLX đã được xác thực và không thể tự chỉnh sửa.\");\r",
+											"});"
+										],
+										"type": "text/javascript",
+										"packages": {},
+										"requests": {}
+									}
+								}
+							],
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{approved_renter_token}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "PUT",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n  \"fullName\": \"New Name After Approval\",\r\n  \"cccd\": \"999888777111\" \r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseUrl}}/api/profile/update",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"api",
+										"profile",
+										"update"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "[PROFILE] Update Profile - Success",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"const json = pm.response.json();",
+											"",
+											"pm.test(\"Status code is 200\", function () {",
+											"    pm.response.to.have.status(200);",
+											"});",
+											"",
+											"pm.test(\"Body has message and user object\", function () {",
+											"    pm.expect(json).to.be.an(\"object\");",
+											"    pm.expect(json).to.have.property(\"message\");",
+											"    pm.expect(json).to.have.property(\"user\");",
+											"    pm.expect(json.user).to.be.an(\"object\");",
+											"});",
+											"",
+											"pm.test(\"User has required fields\", function () {",
+											"    pm.expect(json.user).to.have.property(\"fullName\").that.is.a(\"string\");",
+											"    pm.expect(json.user).to.have.property(\"phone\").that.is.a(\"string\");",
+											"    pm.expect(json.user.verificationStatus).to.eql(\"APPROVED\"); ",
+											"});"
+										],
+										"type": "text/javascript",
+										"packages": {},
+										"requests": {}
+									}
+								}
+							],
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{approved_renter_token}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "PUT",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n  \"fullName\": \"Approved Renter\",\r\n  \"phone\": \"0976864669\" \r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseUrl}}/api/profile/update",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"api",
+										"profile",
+										"update"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "[RENTER] Create Booking - Fail (Invalid Time)",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"pm.test(\"Status code is 400 Bad Request\", function () {\r",
+											"    pm.response.to.have.status(400);\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Response contains correct error message\", function () {\r",
+											"    const responseData = pm.response.json();\r",
+											"    pm.expect(responseData.error).to.eql(\"Thời gian trả xe phải sau thời gian nhận xe.\");\r",
+											"});"
+										],
+										"type": "text/javascript",
+										"packages": {},
+										"requests": {}
+									}
+								}
+							],
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{approved_renter_token}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n  \"vehicleId\": {{vehicleId_to_book}},\r\n  \"startTime\": \"2025-11-26T10:00:00\",\r\n  \"endTime\": \"2025-11-25T18:00:00\", \r\n  \"agreedToTerms\": true\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseUrl}}/api/bookings",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"api",
+										"bookings"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "[RENTER] Create Booking - Fail (Duration Too Short)",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"pm.test(\"Status code is 400 Bad Request\", function () {\r",
+											"    pm.response.to.have.status(400);\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Response contains correct error message\", function () {\r",
+											"    const responseData = pm.response.json();\r",
+											"    pm.expect(responseData.error).to.eql(\"Thời gian thuê tối thiểu là 1 giờ.\");\r",
+											"});"
+										],
+										"type": "text/javascript",
+										"packages": {},
+										"requests": {}
+									}
+								}
+							],
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{approved_renter_token}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n  \"vehicleId\": {{vehicleId_to_book}},\r\n  \"startTime\": \"2025-11-10T10:00:00\",\r\n  \"endTime\": \"2025-11-10T10:30:00\",\r\n  \"agreedToTerms\": true\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseUrl}}/api/bookings",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"api",
+										"bookings"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "[RENTER] Create Booking - Fail (Car Pick-up Time Limit)",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"pm.test(\"Status code is 400 Bad Request\", function () {\r",
+											"    pm.response.to.have.status(400);\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Response contains correct error message\", function () {\r",
+											"    const responseData = pm.response.json();\r",
+											"    pm.expect(responseData.error).to.eql(\"Thời gian thuê tối thiểu là 1 giờ.\");\r",
+											"});"
+										],
+										"type": "text/javascript",
+										"packages": {},
+										"requests": {}
+									}
+								}
+							],
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{approved_renter_token}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n  \"vehicleId\": {{vehicleId_to_book}},\r\n  \"startTime\": \"2025-11-10T10:00:00\",\r\n  \"endTime\": \"2025-11-113T10:30:00\",\r\n  \"agreedToTerms\": true\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseUrl}}/api/bookings",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"api",
+										"bookings"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "[RENTER] Create Booking - Fail (Terms Not Agreed)",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"pm.test(\"Status code is 400 Bad Request\", function () {\r",
+											"    pm.response.to.have.status(400);\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Response contains correct error message\", function () {\r",
+											"    const responseData = pm.response.json();\r",
+											"    pm.expect(responseData.error).to.eql(\"Bạn phải đồng ý với các điều khoản và điều kiện thuê xe.\");\r",
+											"});"
+										],
+										"type": "text/javascript",
+										"packages": {},
+										"requests": {}
+									}
+								}
+							],
+							"request": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n  \"vehicleId\": {{vehicleId_to_book}},\r\n  \"startTime\": \"2025-11-10T10:00:00\",\r\n  \"endTime\": \"2025-11-13T10:00:00\",\r\n  \"agreedToTerms\": false \r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseUrl}}/api/bookings",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"api",
+										"bookings"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "[RENTER] Create Booking - Fail (User Not Verified)",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"pm.test(\"Status code is 403 Forbidden\", function () {\r",
+											"    pm.response.to.have.status(403);\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Response contains correct error message\", function () {\r",
+											"    const responseData = pm.response.json();\r",
+											"    pm.expect(responseData.error).to.eql(\"Tài khoản của bạn chưa được xác minh để có thể đặt xe.\");\r",
+											"});"
+										],
+										"type": "text/javascript",
+										"packages": {},
+										"requests": {}
+									}
+								}
+							],
+							"request": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n  \"vehicleId\": {{vehicleId_to_book}},\r\n  \"startTime\": \"2025-11-13T10:00:00\",\r\n  \"endTime\": \"2025-11-18T22:00:00\",\r\n  \"agreedToTerms\": true\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseUrl}}/api/bookings",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"api",
+										"bookings"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "[RENTER] Create Booking - Success",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"pm.test(\"Status code is 200 OK\", function () {",
+											"    pm.response.to.have.status(200);",
+											"});",
+											"",
+											"pm.test(\"Response contains success message, bookingId, and paymentUrl\", function () {",
+											"    const responseData = pm.response.json();",
+											"    ",
+											"    pm.expect(responseData.message).to.eql(\"Yêu cầu đặt xe thành công. Vui lòng thanh toán cọc 500.000 VNĐ.\");",
+											"",
+											"    pm.expect(responseData.bookingId).to.exist;",
+											"    pm.expect(responseData.bookingId).to.be.a('number');",
+											"",
+											"    pm.expect(responseData.paymentUrl).to.exist;",
+											"    pm.expect(responseData.paymentUrl).to.be.a('string').and.not.be.empty;",
+											"    pm.expect(responseData.paymentUrl).to.match(/^https?:\\/\\/.+/);",
+											"",
+											"    pm.collectionVariables.set(\"bookingId\", responseData.bookingId);",
+											"});",
+											"",
+											""
+										],
+										"type": "text/javascript",
+										"packages": {},
+										"requests": {}
+									}
+								}
+							],
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{approved_renter_token}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n  \"vehicleId\": {{vehicleId_to_book}},\r\n  \"startTime\": \"2025-11-10T10:00:00\",\r\n  \"endTime\": \"2025-11-13T22:00:00\",\r\n  \"agreedToTerms\": true\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseUrl}}/api/bookings",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"api",
+										"bookings"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "[RENTER] Create Booking - Fail (Booking Limit)",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"pm.test(\"Status code is 400 Bad Request\", () => pm.response.to.have.status(400));\r",
+											"\r",
+											"pm.test(\"Error message is for active booking limit\", function () {\r",
+											"    const responseData = pm.response.json();\r",
+											"    pm.expect(responseData.error).to.eql(\"Bạn đã có một đơn đặt xe đang hoạt động. Vui lòng hoàn thành đơn hiện tại trước khi đặt xe mới.\");\r",
+											"});"
+										],
+										"type": "text/javascript",
+										"packages": {},
+										"requests": {}
+									}
+								}
+							],
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{approved_renter_token}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n  \"vehicleId\": {{vehicleId_to_book}},\r\n  \"startTime\": \"2025-11-10T10:00:00\",\r\n  \"endTime\": \"2025-11-10T22:00:00\",\r\n  \"agreedToTerms\": true\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseUrl}}/api/bookings",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"api",
+										"bookings"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "[RENTER] Get My Bookings - Success",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"pm.test(\"Status code is 200 OK\", function () {\r",
+											"    pm.response.to.have.status(200);\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Response body is an array\", function () {\r",
+											"    const responseData = pm.response.json();\r",
+											"    pm.expect(responseData).to.be.an('array');\r",
+											"});\r",
+											"\r",
+											"pm.test(\"The newly created booking is in the list\", function() {\r",
+											"    const responseData = pm.response.json();\r",
+											"    const newBookingId = pm.collectionVariables.get(\"bookingId\");\r",
+											"    const foundBooking = responseData.find(b => b.bookingId == newBookingId);\r",
+											"    pm.expect(foundBooking).to.not.be.undefined;\r",
+											"});"
+										],
+										"type": "text/javascript",
+										"packages": {},
+										"requests": {}
+									}
+								}
+							],
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{approved_renter_token}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{baseUrl}}/api/renter/my-bookings",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"api",
+										"renter",
+										"my-bookings"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "[RENTER] Cancel Booking PENDING - Success (Max 3 times)",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"pm.test(\"Status code is 200 OK\", () => pm.response.to.have.status(200));\r",
+											"\r",
+											"pm.test(\"Response contains cancellation warning message\", function () {\r",
+											"    const responseData = pm.response.json();\r",
+											"    pm.expect(responseData.message).to.include(\"Bạn đã hủy booking\");\r",
+											"});"
+										],
+										"type": "text/javascript",
+										"packages": {},
+										"requests": {}
+									}
+								}
+							],
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{approved_renter_token}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "POST",
+								"header": [],
+								"url": {
+									"raw": "{{baseUrl}}/api/renter/bookings/{{bookingId}}/cancel",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"api",
+										"renter",
+										"bookings",
+										"{{bookingId}}",
+										"cancel"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "[RENTER] Create Booking (for Refund Test)",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"pm.test(\"Status code is 200 OK\", function () {\r",
+											"    pm.response.to.have.status(200);\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Response contains bookingId and save it for refund test\", function () {\r",
+											"    const responseData = pm.response.json();\r",
+											"    pm.expect(responseData.bookingId).to.be.a('number');\r",
+											"\r",
+											"    pm.collectionVariables.set(\"bookingId_for_refund\", responseData.bookingId);\r",
+											"    console.log(\"Saved bookingId for refund test: \" + responseData.bookingId);\r",
+											"});"
+										],
+										"type": "text/javascript",
+										"packages": {},
+										"requests": {}
+									}
+								}
+							],
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{approved_renter_token}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n  \"vehicleId\": {{vehicleId_to_book}},\r\n  \"startTime\": \"2025-11-10T10:00:00\",\r\n  \"endTime\": \"2025-11-13T22:00:00\",\r\n  \"agreedToTerms\": true\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseUrl}}/api/bookings",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"api",
+										"bookings"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "[STAFF] Confirm Deposit (for Refund Test)",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"pm.test(\"Status code is 200 OK\", function () {\r",
+											"    pm.response.to.have.status(200);\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Response confirms successful deposit\", function () {\r",
+											"    const responseData = pm.response.json();\r",
+											"    pm.expect(responseData.message).to.eql(\"Xác nhận cọc 500k thành công. Xe đã được giữ chỗ.\");\r",
+											"});"
+										],
+										"type": "text/javascript",
+										"packages": {},
+										"requests": {}
+									}
+								}
+							],
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{staff_token}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "POST",
+								"header": [],
+								"url": {
+									"raw": "{{baseUrl}}/api/staff/bookings/{{bookingId_for_refund}}/confirm-deposit",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"api",
+										"staff",
+										"bookings",
+										"{{bookingId_for_refund}}",
+										"confirm-deposit"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "[RENTER] Cancel Booking - Fail (No Bank Info)",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"pm.test(\"Status code is 400 Bad Request\", function () {\r",
+											"    pm.response.to.have.status(400);\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Response contains correct error message\", function () {\r",
+											"    const responseData = pm.response.json();\r",
+											"    pm.expect(responseData.error).to.eql(\"Vui lòng cung cấp đầy đủ thông tin tài khoản ngân hàng để nhận hoàn cọc.\");\r",
+											"});"
+										],
+										"type": "text/javascript",
+										"packages": {},
+										"requests": {}
+									}
+								}
+							],
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{approved_renter_token}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "[RENTER] Cancel Booking - Fail (No Bank Info)",
+									"host": [
+										"[RENTER] Cancel Booking - Fail (No Bank Info)"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "[RENTER] Cancel Booking - Success (Await Refund)",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"pm.test(\"Status code is 200 OK\", function () {\r",
+											"    pm.response.to.have.status(200);\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Response message indicates await refund and penalty\", function () {\r",
+											"    const d = pm.response.json();\r",
+											"    pm.expect(d.message).to.include(\"Yêu cầu hoàn cọc 500k\");\r",
+											"    pm.expect(d.message).to.include(\"đã được ghi nhận và đang chờ xử lý\");\r",
+											"});"
+										],
+										"type": "text/javascript",
+										"packages": {},
+										"requests": {}
+									}
+								}
+							],
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{approved_renter_token}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n  \"bankName\": \"Techcombank\",\r\n  \"accountNumber\": \"1903123456789\",\r\n  \"accountName\": \"NGUYEN VAN TESTER\"\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseUrl}}/api/renter/bookings/{{bookingId_for_refund}}/cancel",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"api",
+										"renter",
+										"bookings",
+										"{{bookingId_for_refund}}",
+										"cancel"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "[RENTER] Get Vehicles by Model and Station (As Renter)",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"pm.test(\"Status code is 200 OK\", function () {\r",
+											"    pm.response.to.have.status(200);\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Response includes the personalization fields\", function() {\r",
+											"    const responseData = pm.response.json();\r",
+											"    pm.expect(responseData).to.be.an('array');\r",
+											"    if (responseData.length > 0) {\r",
+											"        pm.expect(responseData[0]).to.have.property('isReservedByMe');\r",
+											"        pm.expect(responseData[0]).to.have.property('isRentedByMe');\r",
+											"    }\r",
+											"});"
+										],
+										"type": "text/javascript",
+										"packages": {},
+										"requests": {}
+									}
+								}
+							],
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{approved_renter_token}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{baseUrl}}/api/stations/{{stationId}}/models/{{modelId}}/vehicles",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"api",
+										"stations",
+										"{{stationId}}",
+										"models",
+										"{{modelId}}",
+										"vehicles"
+									]
+								}
+							},
+							"response": []
+						}
+					],
+					"auth": {
+						"type": "bearer",
+						"bearer": [
+							{
+								"key": "token",
+								"value": "{{renter_token}}",
+								"type": "string"
+							}
+						]
+					},
+					"event": [
+						{
+							"listen": "prerequest",
+							"script": {
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {},
+								"exec": [
+									""
+								]
+							}
+						},
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {},
+								"exec": [
+									""
+								]
+							}
+						}
+					]
+				},
+				{
+					"name": "Rating & Feedback",
+					"item": [
+						{
+							"name": "[RENTER] Add Rating to Station",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"pm.test(\"Status code is 200 OK\", function () {\r",
+											"    pm.response.to.have.status(200);\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Response contains the saved rating\", function () {\r",
+											"    const responseData = pm.response.json();\r",
+											"    pm.expect(responseData.stars).to.eql(5);\r",
+											"    pm.expect(responseData.comment).to.eql(\"Trạm sạch sẽ, nhân viên nhiệt tình.\");\r",
+											"});"
+										],
+										"type": "text/javascript",
+										"packages": {},
+										"requests": {}
+									}
+								}
+							],
+							"request": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n  \"stationId\": {{stationId}},\r\n  \"stars\": 5,\r\n  \"comment\": \"Trạm sạch sẽ, nhân viên nhiệt tình.\"\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseUrl}}/api/stations/rating",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"api",
+										"stations",
+										"rating"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "[PUBLIC] Get Average Rating for Station",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"pm.test(\"Status code is 200 OK\", function () {\r",
+											"    pm.response.to.have.status(200);\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Response body is a number\", function () {\r",
+											"    const averageRating = parseFloat(pm.response.text());\r",
+											"    pm.expect(averageRating).to.be.a('number');\r",
+											"    pm.expect(averageRating).to.be.at.least(0);\r",
+											"});"
+										],
+										"type": "text/javascript",
+										"packages": {},
+										"requests": {}
+									}
+								}
+							],
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{baseUrl}}/api/stations/rating/{{stationId}}/average",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"api",
+										"stations",
+										"rating",
+										"{{stationId}}",
+										"average"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "[PUBLIC] Get Ratings for Station",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"pm.test(\"Status code is 200 OK\", function () {",
+											"    pm.response.to.have.status(200);",
+											"});",
+											"",
+											"pm.test(\"Response body is an array\", function () {",
+											"    const responseData = pm.response.json();",
+											"    pm.expect(responseData).to.be.an('array');",
+											"});",
+											"",
+											"pm.test(\"Rating object in the array has the correct structure\", function () {",
+											"    const responseData = pm.response.json();",
+											"    if (responseData.length > 0) {",
+											"        const firstRating = responseData[0];",
+											"        pm.expect(firstRating).to.have.property('id');",
+											"        pm.expect(firstRating).to.have.property('stars');",
+											"        pm.expect(firstRating).to.have.property('comment');",
+											"    }",
+											"});"
+										],
+										"type": "text/javascript",
+										"packages": {},
+										"requests": {}
+									}
+								}
+							],
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{baseUrl}}/api/stations/rating/{{stationId}}",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"api",
+										"stations",
+										"rating",
+										"{{stationId}}"
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				}
+			],
+			"auth": {
+				"type": "bearer",
+				"bearer": [
+					{
+						"key": "token",
+						"value": "{{approved_renter_token}}",
+						"type": "string"
+					}
+				]
+			},
+			"event": [
+				{
+					"listen": "prerequest",
+					"script": {
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {},
+						"exec": [
+							""
+						]
+					}
+				},
+				{
+					"listen": "test",
+					"script": {
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {},
+						"exec": [
+							""
+						]
+					}
+				}
+			]
+		},
+		{
+			"name": "4. Staff Flow",
+			"item": [
+				{
+					"name": "Authentication Management",
+					"item": [
+						{
+							"name": "[STAFF] Get Pending Verifications",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"pm.test(\"Status code is 200 OK\", function () {\r",
+											"    pm.response.to.have.status(200);\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Response body is an array\", function () {\r",
+											"    const responseData = pm.response.json();\r",
+											"    pm.expect(responseData).to.be.an('array');\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Find a user to verify and save their ID\", function() {\r",
+											"    const responseData = pm.response.json();\r",
+											"    if (responseData.length > 0) {\r",
+											"        const userToVerify = responseData[0];\r",
+											"        pm.collectionVariables.set(\"userId_to_verify\", userToVerify.userId);\r",
+											"        console.log(\"Sẽ dùng User ID: \" + userToVerify.userId + \" để test duyệt.\");\r",
+											"    }\r",
+											"});"
+										],
+										"type": "text/javascript",
+										"packages": {},
+										"requests": {}
+									}
+								}
+							],
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{baseUrl}}/api/staff/verifications/pending",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"api",
+										"staff",
+										"verifications",
+										"pending"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "[STAFF] Reject Verification - Fail (No Reason)",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"pm.test(\"Status code is 400 Bad Request\", function () {\r",
+											"    pm.response.to.have.status(400);\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Response contains correct error message\", function () {\r",
+											"    const responseData = pm.response.json();\r",
+											"    pm.expect(responseData.error).to.eql(\"Phải nhập lý do khi từ chối\");\r",
+											"});"
+										],
+										"type": "text/javascript",
+										"packages": {},
+										"requests": {}
+									}
+								}
+							],
+							"request": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n  \"approved\": false,\r\n  \"reason\": \"\" \r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseUrl}}/api/staff/verifications/{{userId_to_verify}}/process",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"api",
+										"staff",
+										"verifications",
+										"{{userId_to_verify}}",
+										"process"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "[STAFF] Reject Verification - Success",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"pm.test(\"Status code is 400 Bad Request\", function () {\r",
+											"    pm.response.to.have.status(400);\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Response contains correct error message\", function () {\r",
+											"    const responseData = pm.response.json();\r",
+											"    pm.expect(responseData.error).to.eql(\"Phải nhập lý do khi từ chối\");\r",
+											"});"
+										],
+										"type": "text/javascript",
+										"packages": {},
+										"requests": {}
+									}
+								}
+							],
+							"request": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n  \"approved\": false,\r\n  \"reason\": \"Ảnh cccd bị mờ, Ảnh gplx đã ok\" \r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseUrl}}/api/staff/verifications/{{userId_to_verify}}/process",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"api",
+										"staff",
+										"verifications",
+										"{{userId_to_verify}}",
+										"process"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "[STAFF] Approve Verification - Success",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"pm.test(\"Status code is 200 OK\", function () {\r",
+											"    pm.response.to.have.status(200);\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Response contains success message\", function () {\r",
+											"    const responseData = pm.response.json();\r",
+											"    pm.expect(responseData.message).to.eql(\"Xác minh người dùng thành công.\");\r",
+											"});"
+										],
+										"type": "text/javascript",
+										"packages": {},
+										"requests": {}
+									}
+								}
+							],
+							"request": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n  \"approved\": true\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseUrl}}/api/staff/verifications/{{userId_to_verify}}/process",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"api",
+										"staff",
+										"verifications",
+										"{{userId_to_verify}}",
+										"process"
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "Check-in Flow",
+					"item": [
+						{
+							"name": "[STAFF] Get Bookings by Station",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"pm.test(\"Status code is 200 OK\", function () {\r",
+											"    pm.response.to.have.status(200);\r",
+											"});\r",
+											"\r",
+											"pm.test(\"The new booking is in the list\", function() {\r",
+											"    const responseData = pm.response.json();\r",
+											"    const newBookingId = pm.collectionVariables.get(\"bookingId\");\r",
+											"    const found = responseData.find(b => b.bookingId == newBookingId);\r",
+											"    pm.expect(found).to.not.be.undefined;\r",
+											"});"
+										],
+										"type": "text/javascript",
+										"packages": {},
+										"requests": {}
+									}
+								}
+							],
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{baseUrl}}/api/staff/bookings?status=CONFIRMED",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"api",
+										"staff",
+										"bookings"
+									],
+									"query": [
+										{
+											"key": "status",
+											"value": "CONFIRMED"
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "[STAFF] Confirm Reservation Deposit (500.000 VNĐ)",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"pm.test(\"Status code is 200 OK\", function () {\r",
+											"    pm.response.to.have.status(200);\r",
+											"});\r",
+											"    \r",
+											"pm.test(\"Response confirms successful deposit\", function () {\r",
+											"    const responseData = pm.response.json();\r",
+											"    pm.expect(responseData.message).to.eql(\"Xác nhận cọc 500k thành công. Xe đã được giữ chỗ. Booking chuyển sang CONFIRMED.\");\r",
+											"});"
+										],
+										"type": "text/javascript",
+										"packages": {},
+										"requests": {}
+									}
+								}
+							],
+							"request": {
+								"method": "POST",
+								"header": [],
+								"url": {
+									"raw": "{{baseUrl}}/api/staff/bookings/{{bookingId}}/confirm-deposit",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"api",
+										"staff",
+										"bookings",
+										"{{bookingId}}",
+										"confirm-deposit"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "[STAFF] Initiate Check-in (Get Rental Deposit QR) - Success",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"pm.test(\"Status code is 200 OK\", function () {",
+											"    pm.response.to.have.status(200);",
+											"});",
+											"",
+											"pm.test(\"Response contains deposit amount and QR code\", function () {",
+											"    const responseData = pm.response.json();",
+											"    pm.expect(responseData.rentalDepositAmount).to.be.a('number');",
+											"    pm.expect(responseData.qrCodeUrl).to.not.be.empty;",
+											"});",
+											"",
+											"const responseData = pm.response.json();",
+											"const imageUrl = responseData.qrCodeUrl;",
+											"",
+											"const template = `",
+											"    <style>",
+											"        img { ",
+											"            max-width: 300px; ",
+											"            border: 1px solid #ddd; ",
+											"        }",
+											"    </style>",
+											"    <img src=\"${imageUrl}\" alt=\"QR Code\" />",
+											"`;",
+											"",
+											"pm.visualizer.set(template);",
+											""
+										],
+										"type": "text/javascript",
+										"packages": {},
+										"requests": {}
+									}
+								}
+							],
+							"request": {
+								"method": "POST",
+								"header": [],
+								"url": {
+									"raw": "{{baseUrl}}/api/staff/rentals/initiate-check-in/{{bookingId}}",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"api",
+										"staff",
+										"rentals",
+										"initiate-check-in",
+										"{{bookingId}}"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "[STAFF] Process Check-in & Create Contract - Success",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"pm.test(\"Status code is 200 OK\", function () {\r",
+											"    pm.response.to.have.status(200);\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Response contains a valid contract URL\", function () {\r",
+											"    const responseData = pm.response.json();\r",
+											"    pm.expect(responseData.message).to.eql(\"Check-in thành công. Đã thu cọc thuê xe và tạo hợp đồng.\");\r",
+											"    pm.expect(responseData.contractUrl).to.include(\"/uploads/contracts/\");\r",
+											"    pm.collectionVariables.set(\"contractPdfPath\", responseData.contractUrl);\r",
+											"});"
+										],
+										"type": "text/javascript",
+										"packages": {},
+										"requests": {}
+									}
+								}
+							],
+							"request": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "formdata",
+									"formdata": [
+										{
+											"key": "depositPaymentMethod",
+											"value": "BANK_TRANSFER",
+											"type": "text"
+										},
+										{
+											"key": "conditionBefore",
+											"value": "Xe sạch, không trầy xước. Pin 98%.",
+											"type": "text"
+										},
+										{
+											"key": "battery",
+											"value": "98",
+											"type": "text"
+										},
+										{
+											"key": "mileage",
+											"value": "1501",
+											"type": "text"
+										},
+										{
+											"key": "checkInPhotos",
+											"type": "file",
+											"src": "postman-cloud:///1f0b792a-2ce4-4260-8be4-b6667bbda53e"
+										}
+									]
+								},
+								"url": {
+									"raw": "{{baseUrl}}/api/staff/rentals/check-in/{{bookingId}}",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"api",
+										"staff",
+										"rentals",
+										"check-in",
+										"{{bookingId}}"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "[STAFF] Preview Contract PDF - Success",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"pm.test(\"Status code is 200 OK\", function () {\r",
+											"    pm.response.to.have.status(200);\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Content-Type header is application/pdf\", function () {\r",
+											"    pm.response.to.have.header(\"Content-Type\", \"application/pdf\");\r",
+											"});"
+										],
+										"type": "text/javascript",
+										"packages": {},
+										"requests": {}
+									}
+								}
+							],
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{baseUrl}}{{contractPdfPath}}",
+									"host": [
+										"{{baseUrl}}{{contractPdfPath}}"
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "Check-out Flow",
+					"item": [
+						{
+							"name": "[STAFF] Get All Penalty Fees - Success",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"pm.test(\"Status code is 200 OK\", function () {\r",
+											"    pm.response.to.have.status(200);\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Response is an array and not empty\", function () {\r",
+											"    const responseData = pm.response.json();\r",
+											"    pm.expect(responseData).to.be.an('array').and.not.be.empty;\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Fees have correct structure and do not include adjustments\", function() {\r",
+											"    const responseData = pm.response.json();\r",
+											"    const firstFee = responseData[0];\r",
+											"\r",
+											"    pm.expect(firstFee).to.have.property('id');\r",
+											"    pm.expect(firstFee).to.have.property('feeName');\r",
+											"    pm.expect(firstFee).to.have.property('fixedAmount');\r",
+											"\r",
+											"    const hasAdjustmentFee = responseData.some(fee => fee.isAdjustment === true);\r",
+											"    pm.expect(hasAdjustmentFee).to.be.false;\r",
+											"\r",
+											"    if (responseData.length > 0) {\r",
+											"        pm.collectionVariables.set(\"penaltyFeeId_1\", responseData[0].id);\r",
+											"    }\r",
+											"    if (responseData.length > 4) {\r",
+											"        pm.collectionVariables.set(\"penaltyFeeId_2\", responseData[4].id);\r",
+											"    }\r",
+											"});"
+										],
+										"type": "text/javascript",
+										"packages": {},
+										"requests": {}
+									}
+								}
+							],
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{baseUrl}}/api/staff/penalty-fees",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"api",
+										"staff",
+										"penalty-fees"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "[STAFF] Calculate Final Bill (with Penalties) - Success",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"pm.test(\"Status code is 200 OK\", function () {\r",
+											"    pm.response.to.have.status(200);\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Bill response contains Invoice PDF path and payment info\", function () {\r",
+											"    const responseData = pm.response.json();\r",
+											"    pm.expect(responseData.bookingId).to.eql(parseInt(pm.collectionVariables.get(\"bookingId\")));\r",
+											"    pm.expect(responseData.paymentDue).to.be.a('number');\r",
+											"    pm.expect(responseData.invoicePdfPath).to.include(\"/uploads/invoices/\");\r",
+											"    pm.collectionVariables.set(\"invoicePdfPath\", responseData.invoicePdfPath);\r",
+											"    console.log(\"Đã lưu đường dẫn Hóa đơn PDF: \" + responseData.invoicePdfPath);\r",
+											"});"
+										],
+										"type": "text/javascript",
+										"packages": {},
+										"requests": {}
+									}
+								}
+							],
+							"request": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "formdata",
+									"formdata": [
+										{
+											"key": "selectedFeesJson",
+											"value": "[{\"feeId\": {{penaltyFeeId_1}}, \"quantity\": 1}, {\"feeId\": {{penaltyFeeId_2}}, \"quantity\": 1}]",
+											"type": "text"
+										},
+										{
+											"key": "customFee.feeName",
+											"value": "Giảm giá dịp khai trương",
+											"type": "text"
+										},
+										{
+											"key": "customFee.amount",
+											"value": "-40000",
+											"type": "text"
+										},
+										{
+											"key": "customFee.description",
+											"value": "Sale lớn ngày khai trương",
+											"type": "text"
+										}
+									]
+								},
+								"url": {
+									"raw": "{{baseUrl}}/api/staff/bookings/{{bookingId}}/calculate-bill",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"api",
+										"staff",
+										"bookings",
+										"{{bookingId}}",
+										"calculate-bill"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "[STAFF] Preview Invoice PDF - Success",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"pm.test(\"Status code is 200 OK\", function () {\r",
+											"    pm.response.to.have.status(200);\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Content-Type header is application/pdf\", function () {\r",
+											"    pm.response.to.have.header(\"Content-Type\", \"application/pdf\");\r",
+											"});"
+										],
+										"type": "text/javascript",
+										"packages": {},
+										"requests": {}
+									}
+								}
+							],
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{baseUrl}}{{invoicePdfPath}}",
+									"host": [
+										"{{baseUrl}}{{invoicePdfPath}}"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "[STAFF] Confirm Final Payment - Success",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"pm.test(\"Status code is 200 OK\", () => pm.response.to.have.status(200));\r",
+											"\r",
+											"pm.test(\"Response contains completion message\", function () {\r",
+											"    const responseData = pm.response.json();\r",
+											"    pm.expect(responseData.message).to.include(\"Đơn hàng đã hoàn tất\");\r",
+											"});"
+										],
+										"type": "text/javascript",
+										"packages": {},
+										"requests": {}
+									}
+								}
+							],
+							"request": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "formdata",
+									"formdata": [
+										{
+											"key": "paymentMethod",
+											"value": "BANK_TRANSFER",
+											"type": "text"
+										},
+										{
+											"key": "staffNote",
+											"value": "Khách chuyển khoản, xe không hỏng hóc",
+											"type": "text"
+										},
+										{
+											"key": "conditionAfter",
+											"value": "Xe sạch, không trầy xước.",
+											"type": "text"
+										},
+										{
+											"key": "battery",
+											"value": "80",
+											"type": "text"
+										},
+										{
+											"key": "mileage",
+											"value": "1500",
+											"type": "text"
+										},
+										{
+											"key": "confirmPhotos",
+											"type": "file",
+											"src": "postman-cloud:///1f0b79d4-6840-4110-88a5-f3e2320ba839"
+										}
+									]
+								},
+								"url": {
+									"raw": "{{baseUrl}}/api/staff/bookings/{{bookingId}}/confirm-payment",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"api",
+										"staff",
+										"bookings",
+										"{{bookingId}}",
+										"confirm-payment"
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "Vehicle Operations Management",
+					"item": [
+						{
+							"name": "[STAFF] Get My Station Vehicles - Success",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"pm.test(\"Status code is 200 OK\", () => pm.response.to.have.status(200));\r",
+											"pm.test(\"Response body is an array\", () => pm.expect(pm.response.json()).to.be.an('array'));"
+										],
+										"type": "text/javascript",
+										"packages": {},
+										"requests": {}
+									}
+								}
+							],
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{baseUrl}}/api/staff/my-station/vehicles",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"api",
+										"staff",
+										"my-station",
+										"vehicles"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "[STAFF] Update Vehicle Details - Success",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"pm.test(\"Status code is 200 OK\", () => pm.response.to.have.status(200));"
+										],
+										"type": "text/javascript",
+										"packages": {},
+										"requests": {}
+									}
+								}
+							],
+							"request": {
+								"method": "PUT",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n  \"batteryLevel\": 100,\r\n  \"newCondition\": \"GOOD\"\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseUrl}}/api/staff/vehicles/{{vehicleId_to_assign}}/details",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"api",
+										"staff",
+										"vehicles",
+										"{{vehicleId_to_assign}}",
+										"details"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "[STAFF] Report Major Damage - Success",
+							"request": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "formdata",
+									"formdata": [
+										{
+											"key": "description",
+											"value": "Xe bị trầy xước ",
+											"type": "text"
+										},
+										{
+											"key": "photos",
+											"type": "file",
+											"src": "postman-cloud:///1f0b7c65-6288-48b0-9478-0bfde87a8f70"
+										}
+									]
+								},
+								"url": {
+									"raw": "{{baseUrl}}/api/staff/vehicles/{{vehicleId_to_assign}}/report-damage",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"api",
+										"staff",
+										"vehicles",
+										"{{vehicleId_to_assign}}",
+										"report-damage"
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "Lookup & Cancel",
+					"item": [
+						{
+							"name": "[STAFF] Get Contracts by Station - Success",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"pm.test(\"Status code is 200 OK\", function () {\r",
+											"    pm.response.to.have.status(200);\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Response body is an array\", function () {\r",
+											"    const responseData = pm.response.json();\r",
+											"    pm.expect(responseData).to.be.an('array');\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Find the new contract and save its PDF path\", function() {\r",
+											"    const responseData = pm.response.json();\r",
+											"    const newBookingId = pm.collectionVariables.get(\"bookingId\");\r",
+											"    const newContract = responseData.find(c => c.bookingId == newBookingId);\r",
+											"    pm.expect(newContract).to.not.be.undefined;\r",
+											"    pm.expect(newContract.staffName).to.not.eql(\"N/A\");\r",
+											"});"
+										],
+										"type": "text/javascript",
+										"packages": {},
+										"requests": {}
+									}
+								}
+							],
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{baseUrl}}/api/staff/contracts",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"api",
+										"staff",
+										"contracts"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "[STAFF] Get All Invoices by Station - Success",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"pm.test(\"Status code is 200 OK\", function () {\r",
+											"    pm.response.to.have.status(200);\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Response body is an array\", function () {\r",
+											"    const responseData = pm.response.json();\r",
+											"    pm.expect(responseData).to.be.an('array');\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Invoice objects in the array have the correct structure\", function () {\r",
+											"    const responseData = pm.response.json();\r",
+											"    \r",
+											"    if (responseData.length > 0) {\r",
+											"        const firstInvoice = responseData[0];\r",
+											"        pm.expect(firstInvoice).to.have.property('bookingId');\r",
+											"        pm.expect(firstInvoice).to.have.property('renterName');\r",
+											"        pm.expect(firstInvoice).to.have.property('finalAmount');\r",
+											"        pm.expect(firstInvoice).to.have.property('invoicePdfPath');\r",
+											"        pm.expect(firstInvoice.finalAmount).to.be.a('number');\r",
+											"        pm.expect(firstInvoice.invoicePdfPath).to.include(\"/uploads/invoices/\");\r",
+											"    }\r",
+											"});"
+										],
+										"type": "text/javascript",
+										"packages": {},
+										"requests": {}
+									}
+								}
+							],
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{baseUrl}}/api/staff/invoices",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"api",
+										"staff",
+										"invoices"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "[RENTER] Create Booking - Success Copy",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"pm.test(\"Status code is 200 OK\", function () {\r",
+											"    pm.response.to.have.status(200);\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Response contains the correct success message\", function () {\r",
+											"    const responseData = pm.response.json();\r",
+											"    pm.expect(responseData.message).to.eql(\"Đặt xe thành công. Vui lòng đến trạm đúng giờ để nhận xe và thanh toán cọc thuê.\");\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Response contains bookingId and save it\", function () {\r",
+											"    const responseData = pm.response.json();\r",
+											"    pm.expect(responseData.bookingId).to.be.a('number');\r",
+											"    pm.collectionVariables.set(\"bookingId_to_cancel\", responseData.bookingId);\r",
+											"});"
+										],
+										"type": "text/javascript",
+										"packages": {},
+										"requests": {}
+									}
+								}
+							],
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{approved_renter_token}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n  \"stationId\": 1,\r\n  \"modelId\": 1,\r\n  \"startTime\": \"2025-11-08T10:00:00\",\r\n  \"endTime\": \"2025-11-10T22:00:00\",\r\n  \"agreedToTerms\": true\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseUrl}}/api/bookings",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"api",
+										"bookings"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "[AUTH] Login - Success (Staff in Station 1)",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"pm.test(\"Status code should be 200 OK\", function () {\r",
+											"    pm.response.to.have.status(200);\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Response body must contain an auth token\", function () {\r",
+											"    const responseData = pm.response.json();\r",
+											"    pm.expect(responseData.token).to.be.a('string').and.not.be.empty;\r",
+											"    pm.collectionVariables.set(\"staff_token\", responseData.token);\r",
+											"});"
+										],
+										"type": "text/javascript",
+										"packages": {},
+										"requests": {}
+									}
+								}
+							],
+							"request": {
+								"auth": {
+									"type": "noauth"
+								},
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n  \"identifier\": \"staff_s1@example.com\",\r\n  \"password\": \"Password@123\"\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseUrl}}/api/auth/login",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"api",
+										"auth",
+										"login"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "[STAFF] Cancel Booking - Success",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"pm.test(\"Status code is 200 OK\", function () {\r",
+											"    pm.response.to.have.status(200);\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Response confirms staff cancellation (does not count for user)\", function () {\r",
+											"    const responseData = pm.response.json();\r",
+											"    pm.expect(responseData.message).to.eql(\"Nhân viên đã hủy booking thành công.\");\r",
+											"});"
+										],
+										"type": "text/javascript",
+										"packages": {},
+										"requests": {}
+									}
+								}
+							],
+							"request": {
+								"method": "POST",
+								"header": [],
+								"url": {
+									"raw": "{{baseUrl}}/api/staff/bookings/{{bookingId_to_cancel}}/cancel",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"api",
+										"staff",
+										"bookings",
+										"{{bookingId_to_cancel}}",
+										"cancel"
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "[STAFF] Get Pending Refunds",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200 OK\", () => pm.response.to.have.status(200));\r",
+									"\r",
+									"pm.test(\"The new cancelled booking is in the pending list\", function() {\r",
+									"    const responseData = pm.response.json();\r",
+									"    const bookingId = pm.collectionVariables.get(\"bookingId_for_refund\");\r",
+									"\r",
+									"    const foundBooking = responseData.find(b => b.bookingId == bookingId);\r",
+									"\r",
+									"    pm.expect(foundBooking, \"Không tìm thấy booking chờ hoàn tiền\").to.not.be.undefined;\r",
+									"\r",
+									"    pm.expect(foundBooking.bookingStatus).to.eql(\"CANCELLED_AWAIT_REFUND\");\r",
+									"    pm.expect(foundBooking.refundAmount).to.eql(500000.0);\r",
+									"    pm.expect(foundBooking.refundInfo).to.include(\"NGUYEN VAN TESTER\");\r",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/staff/refund-requests",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"staff",
+								"refund-requests"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "[STAFF] Get Dashboard - Success",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200 OK\", () => pm.response.to.have.status(200));\r",
+									"\r",
+									"pm.test(\"Response has dashboard structure\", function () {\r",
+									"    const d = pm.response.json();\r",
+									"    pm.expect(d).to.have.property('stationName');\r",
+									"    pm.expect(d).to.have.property('totalVehicles');\r",
+									"    pm.expect(d).to.have.property('statusSummary');\r",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/staff/dashboard",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"staff",
+								"dashboard"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "[STAFF] Confirm Refund (Mark as Done)",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200 OK\", function () {\r",
+									"    pm.response.to.have.status(200);\r",
+									"});\r",
+									"\r",
+									"pm.test(\"Response message confirms refund\", function () {\r",
+									"    const responseData = pm.response.json();\r",
+									"    pm.expect(responseData.message).to.eql(\"Đã xác nhận hoàn tiền thành công. Khách hàng sẽ thấy trạng thái 'Đã hoàn tiền'.\");\r",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/staff/bookings/{{bookingId_for_refund}}/confirm-refund",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"staff",
+								"bookings",
+								"{{bookingId_for_refund}}",
+								"confirm-refund"
+							]
+						}
+					},
+					"response": []
+				}
+			],
+			"auth": {
+				"type": "bearer",
+				"bearer": [
+					{
+						"key": "token",
+						"value": "{{staff_token}}",
+						"type": "string"
+					}
+				]
+			},
+			"event": [
+				{
+					"listen": "prerequest",
+					"script": {
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {},
+						"exec": [
+							""
+						]
+					}
+				},
+				{
+					"listen": "test",
+					"script": {
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {},
+						"exec": [
+							""
+						]
+					}
+				}
+			]
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"requests": {},
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"requests": {},
+				"exec": [
+					""
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "baseUrl",
+			"value": ""
+		},
+		{
+			"key": "renter_token",
+			"value": ""
+		},
+		{
+			"key": "staff_token",
+			"value": ""
+		},
+		{
+			"key": "admin_token",
+			"value": ""
+		},
+		{
+			"key": "approved_renter_token",
+			"value": ""
+		},
+		{
+			"key": "stationId",
+			"value": ""
+		},
+		{
+			"key": "modelId",
+			"value": ""
+		},
+		{
+			"key": "vehicleId",
+			"value": ""
+		},
+		{
+			"key": "bookingId",
+			"value": ""
+		},
+		{
+			"key": "userId_staff",
+			"value": ""
+		},
+		{
+			"key": "userId_to_manage",
+			"value": ""
+		},
+		{
+			"key": "userId_to_verify",
+			"value": ""
+		},
+		{
+			"key": "invoicePdfPath",
+			"value": "",
+			"type": "default"
+		},
+		{
+			"key": "contractPdfPath",
+			"value": ""
+		},
+		{
+			"key": "penaltyFeeId_1",
+			"value": ""
+		},
+		{
+			"key": "penaltyFeeId_2",
+			"value": ""
+		},
+		{
+			"key": "userId_to_make_staff",
+			"value": ""
+		},
+		{
+			"key": "vehicleId_to_assign",
+			"value": ""
+		},
+		{
+			"key": "bookingId_to_cancel",
+			"value": ""
+		},
+		{
+			"key": "userId_renter",
+			"value": "",
+			"type": "default"
+		},
+		{
+			"key": "vehicleId_to_book",
+			"value": ""
+		},
+		{
+			"key": "paymentUrl",
+			"value": ""
+		},
+		{
+			"key": "bookingId_for_refund",
+			"value": ""
+		}
+	]
+}
